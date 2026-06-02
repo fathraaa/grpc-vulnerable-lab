@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Portal - Vulnerable DAST Target</title>
+    <meta name="acunetix360-site-verification" content="7754baba-7446-42f0-f28f-b44800372979">
+    <meta name="netsparkerenterprise-site-verification" content="07f1e02b-ec4d-4426-06f1-b2ce020859a7">   
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="glass-container">
+        <div class="header">
+            <h1>Secure Portal</h1>
+            <p>Authentication Gateway</p>
+        </div>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="text" id="username" name="username" required placeholder=" ">
+                <label for="username">Username</label>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="password" name="password" required placeholder=" ">
+                <label for="password">Password</label>
+            </div>
+            
+            <button type="submit" id="loginBtn">
+                <span>Sign In</span>
+                <div class="spinner" id="spinner"></div>
+            </button>
+        </form>
+
+        <div id="messageBox" class="message-box hidden"></div>
+    </div>
+
+    <script src="dist/main.js"></script>
+</body>
+</html>

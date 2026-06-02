@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  vulnerable-grpc-server:
+    build: .
+    #ports:
+    #  - "50051:50051"
+    restart: always
+
+  envoy:
+    image: envoyproxy/envoy:v1.27.0
+    ports:
+      - "80:8181"
+    volumes:
+      - ./envoy.yaml:/etc/envoy/envoy.yaml
+    depends_on:
+      - vulnerable-grpc-server
+
+  web-frontend:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    depends_on:
+      - envoy
